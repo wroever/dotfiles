@@ -115,25 +115,40 @@ main() {
         sourceFile="$(pwd)/$i"
         targetFile="$HOME/$(printf "%s" "$i" | sed "s/.*\/\(.*\)/\1/g")"
 
-        if [ -e "$targetFile" ]; then
-            if [ "$(readlink "$targetFile")" != "$sourceFile" ]; then
-
-                ask_for_confirmation "'$targetFile' already exists, do you want to overwrite it?"
-                if answer_is_yes; then
-                    rm -rf "$targetFile"
-                    execute "ln -fs $sourceFile $targetFile" "$targetFile → $sourceFile"
-                else
-                    print_error "$targetFile → $sourceFile"
-                fi
-
-            else
-                print_success "$targetFile → $sourceFile"
-            fi
-        else
-            execute "ln -fs $sourceFile $targetFile" "$targetFile → $sourceFile"
-        fi
+        link_file "$sourceFile" "$targetFile"
 
     done
+
+    # ~/.claude holds Claude Code harness state (projects/, sessions/, etc.)
+    # that must not be version-controlled, so symlink only the global
+    # CLAUDE.md instead of the whole directory.
+    mkd "$HOME/.claude"
+    link_file "$(pwd)/.claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+
+}
+
+link_file() {
+
+    local sourceFile="$1"
+    local targetFile="$2"
+
+    if [ -e "$targetFile" ]; then
+        if [ "$(readlink "$targetFile")" != "$sourceFile" ]; then
+
+            ask_for_confirmation "'$targetFile' already exists, do you want to overwrite it?"
+            if answer_is_yes; then
+                rm -rf "$targetFile"
+                execute "ln -fs $sourceFile $targetFile" "$targetFile → $sourceFile"
+            else
+                print_error "$targetFile → $sourceFile"
+            fi
+
+        else
+            print_success "$targetFile → $sourceFile"
+        fi
+    else
+        execute "ln -fs $sourceFile $targetFile" "$targetFile → $sourceFile"
+    fi
 
 }
 
