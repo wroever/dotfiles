@@ -119,11 +119,11 @@ main() {
 
     done
 
-    # ~/.claude holds Claude Code harness state (projects/, sessions/, etc.)
-    # that must not be version-controlled, so symlink only the global
-    # CLAUDE.md instead of the whole directory.
+    # Share global instructions between Claude Code and Codex.
     mkd "$HOME/.claude"
-    link_file "$(pwd)/.claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+    mkd "$HOME/.codex"
+    link_file "$(pwd)/AGENTS.md" "$HOME/.claude/CLAUDE.md"
+    link_file "$(pwd)/AGENTS.md" "$HOME/.codex/AGENTS.md"
 
 }
 
