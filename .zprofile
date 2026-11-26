@@ -12,6 +12,10 @@ setopt HIST_FIND_NO_DUPS  # Don't display duplicates when searching history.
 HOMEBREW_PREFIX="/opt/homebrew"
 command -v ${HOMEBREW_PREFIX}/bin/brew &>/dev/null && eval "$(${HOMEBREW_PREFIX}/bin/brew shellenv)"
 
+# Add mise shims after Homebrew so login shells and their child processes
+# prefer project-selected tools over Homebrew's versions.
+command -v mise &>/dev/null && eval "$(mise activate zsh --shims)"
+
 if command -v nvim &> /dev/null; then
   export EDITOR=nvim
 else
