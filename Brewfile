@@ -8,7 +8,6 @@ brew "hyperfine"
 brew "jq"
 brew "libyaml" # Required for Ruby 3.x
 # brew "mas"
-brew "mise"
 brew "neofetch"
 brew "neovim"
 brew "ripgrep"

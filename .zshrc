@@ -42,11 +42,15 @@ for file in ~/.{aliases,extras,functions}; do
 done;
 unset file;
 
-# Initialize mise if installed
-command -v mise &>/dev/null && eval "$(mise activate zsh)"
-
 # Initialize starship if installed
 command -v starship &>/dev/null && eval "$(starship init zsh)"
 
 # TODO: Can this be moved to mise?
 [[ -r "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
+
+# Activate mise after Cargo so project tools take precedence.
+if [[ -x "$HOME/.local/bin/mise" ]]; then
+    eval "$("$HOME/.local/bin/mise" activate zsh)"
+elif command -v mise &>/dev/null; then
+    eval "$(mise activate zsh)"
+fi

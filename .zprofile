@@ -14,7 +14,11 @@ command -v ${HOMEBREW_PREFIX}/bin/brew &>/dev/null && eval "$(${HOMEBREW_PREFIX}
 
 # Add mise shims after Homebrew so login shells and their child processes
 # prefer project-selected tools over Homebrew's versions.
-command -v mise &>/dev/null && eval "$(mise activate zsh --shims)"
+if [[ -x "$HOME/.local/bin/mise" ]]; then
+  eval "$("$HOME/.local/bin/mise" activate zsh --shims)"
+elif command -v mise &>/dev/null; then
+  eval "$(mise activate zsh --shims)"
+fi
 
 if command -v nvim &> /dev/null; then
   export EDITOR=nvim
